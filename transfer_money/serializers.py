@@ -6,14 +6,18 @@ class AccountSerializer(serializers.ModelSerializer):
         model = Account
         fields = ('account_number', 'balance', 'account_type',)
 
-
+class AccountLiteSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Account
+        fields = ('account_number', 'account_type',)
 
 class TransactionSerializer(serializers.ModelSerializer):
     receiver_account_number = serializers.CharField(write_only=True)
     transaction_status = serializers.SerializerMethodField()
 
-    sender = AccountSerializer(read_only = True)
-
+    sender = AccountLiteSerializer(read_only=True)
+    receiver = AccountLiteSerializer(read_only=True)
+    
     class Meta:
         model = Transaction
         fields = (

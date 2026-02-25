@@ -9,7 +9,6 @@ from rest_framework.generics import RetrieveAPIView
 
 
 class RegisterClass(APIView):
-
     def post(self, request):
         serializers = UserRegisterSerializer(data = request.data)
         serializers.is_valid(raise_exception=True)
